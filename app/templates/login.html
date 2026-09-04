@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <h2 id="formTitle">🌸 欢迎回来</h2>
+    <p class="sub" id="formSub">登录后就能上传图片和评论啦</p>
+
+    {% if error %}
+    <div style="background:#ffe6ec;color:#c22b52;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:18px">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <div class="switch-tabs">
+      <a href="#" class="active" id="tabLogin" data-mode="login">登录</a>
+      <a href="#" id="tabReg" data-mode="reg">注册</a>
+    </div>
+
+    <!-- 登录表单 -->
+    <form id="loginForm" method="post" action="/login">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field">
+        <label>用户名</label>
+        <input type="text" name="username" placeholder="输入用户名" required>
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" name="password" placeholder="输入密码" required>
+      </div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">登 录</button>
+    </form>
+
+    <!-- 注册表单(默认隐藏) -->
+    <form id="regForm" method="post" action="/register" style="display:none">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field">
+        <label>用户名</label>
+        <input type="text" name="username" maxlength="20" placeholder="2-20 位中文/字母/数字">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" name="password" minlength="6" placeholder="至少 6 位">
+      </div>
+      <div class="field">
+        <label>确认密码</label>
+        <input type="password" name="password2" placeholder="再输一次密码">
+      </div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">注 册</button>
+      <p style="font-size:12px;color:var(--ink-soft);margin-top:12px;text-align:center">第一个注册的用户将自动成为管理员</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var mode = {{ ("reg" if register else "login") | tojson }};
+  function show(m){
+    document.getElementById('loginForm').style.display = m === 'login' ? '' : 'none';
+    document.getElementById('regForm').style.display = m === 'reg' ? '' : 'none';
+    document.getElementById('tabLogin').classList.toggle('active', m === 'login');
+    document.getElementById('tabReg').classList.toggle('active', m === 'reg');
+    document.getElementById('formTitle').textContent = m === 'login' ? '🌸 欢迎回来' : '🎀 加入绘圈';
+    document.getElementById('formSub').textContent = m === 'login' ? '登录后就能上传图片和评论啦' : '注册一个账号，和朋友们一起分享收藏';
+  }
+  document.getElementById('tabLogin').addEventListener('click', function(e){ e.preventDefault(); show('login'); });
+  document.getElementById('tabReg').addEventListener('click', function(e){ e.preventDefault(); show('reg'); });
+  show(mode);
+})();
+</script>
+{% endblock %}

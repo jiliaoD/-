@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs>
+<linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe3ef"/><stop offset="0.5" stop-color="#ffd3e6"/><stop offset="1" stop-color="#ffc9e0"/>
+</linearGradient>
+</defs>
+<rect width="900" height="1200" fill="url(#sky3)"/>
+<circle cx="700" cy="300" r="60" fill="#fff" opacity="0.8"/>
+<g stroke="#8a4a5a" stroke-width="10" fill="none" stroke-linecap="round">
+<path d="M0,900 Q150,780 320,820 Q520,860 700,760 Q820,690 900,730"/>
+<path d="M180,790 Q260,680 360,700"/>
+<path d="M520,800 Q600,660 720,680"/>
+</g>
+<g fill="#ff9ecd" opacity="0.95">
+<circle cx="150" cy="760" r="26"/><circle cx="185" cy="770" r="26"/><circle cx="165" cy="730" r="26"/><circle cx="170" cy="795" r="26"/>
+<circle cx="350" cy="690" r="22"/><circle cx="380" cy="700" r="22"/><circle cx="365" cy="668" r="22"/>
+<circle cx="560" cy="740" r="30"/><circle cx="600" cy="750" r="30"/><circle cx="580" cy="708" r="30"/><circle cx="585" cy="775" r="30"/>
+<circle cx="760" cy="680" r="24"/><circle cx="790" cy="690" r="24"/><circle cx="775" cy="658" r="24"/>
+</g>
+<g fill="#ff6fae">
+<g transform="translate(120,560) rotate(20)"><ellipse rx="12" ry="7" fill="#ff9ecd"/><ellipse rx="12" ry="7" transform="rotate(72)" fill="#ffb7d9"/><ellipse rx="12" ry="7" transform="rotate(144)" fill="#ff9ecd"/><ellipse rx="12" ry="7" transform="rotate(216)" fill="#ffb7d9"/><ellipse rx="12" ry="7" transform="rotate(288)" fill="#ff9ecd"/><circle r="5" fill="#ffd9ec"/></g>
+<g transform="translate(680,470) rotate(-15)"><ellipse rx="10" ry="6" fill="#ff9ecd"/><ellipse rx="10" ry="6" transform="rotate(72)" fill="#ffb7d9"/><ellipse rx="10" ry="6" transform="rotate(144)" fill="#ff9ecd"/><ellipse rx="10" ry="6" transform="rotate(216)" fill="#ffb7d9"/><ellipse rx="10" ry="6" transform="rotate(288)" fill="#ff9ecd"/><circle r="4" fill="#ffd9ec"/></g>
+</g>
+<g fill="#ffb7d9" opacity="0.8">
+<path d="M420,300 q6,10 12,0 q-2,12 -12,12 q-10,0 -12,-12 q6,10 12,0"/><path d="M300,420 q5,8 10,0 q-2,10 -10,10 q-8,0 -10,-10 q5,8 10,0"/>
+</g>
+</svg>

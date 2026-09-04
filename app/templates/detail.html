@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ img.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-wrap">
+  <div class="detail-top">
+    <div class="detail-img">
+      <img src="/uploads/{{ img.medium or img.filename }}" alt="{{ img.title }}" decoding="async" width="{{ img.width }}" height="{{ img.height }}">
+      {% if img.medium %}
+      <div style="padding:10px 14px;font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>已优化加载（WebP 中等尺寸）</span>
+        <a href="/uploads/{{ img.filename }}" target="_blank" rel="noopener" style="color:var(--purple-deep);font-weight:700">🖼️ 查看原图</a>
+      </div>
+      {% endif %}
+    </div>
+    <div class="detail-info">
+      <h1>{{ img.title }}</h1>
+      <div class="who">
+        <span class="avatar">{{ img.username[0] }}</span>
+        <span>{{ img.username }}</span>
+        <span>·</span>
+        <span>{{ img.created_at }}</span>
+        {% if img.is_pinned %}<span class="pill pink">⭐ 精选</span>{% endif %}
+      </div>
+      {% if img.description %}
+      <p class="desc">{{ img.description }}</p>
+      {% endif %}
+      <div class="meta-grid">
+        <div class="meta-cell"><div class="k">⭐ 收藏</div><div class="v">{{ like_count }}</div></div>
+        <div class="meta-cell"><div class="k">💬 评论</div><div class="v">{{ comments|length }}</div></div>
+        <div class="meta-cell"><div class="k">📐 尺寸</div><div class="v">{{ img.width }} × {{ img.height }}</div></div>
+        <div class="meta-cell"><div class="k">🏷 分类</div><div class="v">{{ img.category }}</div></div>
+      </div>
+      <div class="actions-row">
+        {% if current_user %}
+        <form method="post" action="/image/{{ img.id }}/like" style="display:inline">
+          <button class="btn {{ 'ghost' if liked else '' }}" type="submit">{{ '💕 已收藏' if liked else '🤍 收藏' }}</button>
+        </form>
+        {% else %}
+        <a class="btn ghost" href="/login?next=/image/{{ img.id }}">🤍 收藏</a>
+        {% endif %}
+        {% if current_user and current_user.role == 'admin' %}
+        <form id="del-img" method="post" action="/admin/delete-image/{{ img.id }}" style="display:inline"></form>
+        <button class="btn danger" type="button" data-confirm-form="del-img" data-confirm-text="删除这张图片及其所有评论？">🗑 删除</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <section class="comments">
+    <h3>评论 <span style="color:var(--pink)">({{ comments|length }})</span></h3>
+
+    {% if current_user %}
+    <form class="comment-form" method="post" action="/image/{{ img.id }}/comment">
+      <span class="avatar">{{ current_user.username[0] }}</span>
+      <textarea name="content" maxlength="500" placeholder="说点什么吧，友善评论哦～"></textarea>
+      <button class="send" type="submit">➤</button>
+    </form>
+    {% else %}
+    <div class="comment-form" style="align-items:center;color:var(--ink-soft);font-size:14px">
+      <a class="btn ghost" href="/login?next=/image/{{ img.id }}">登录</a>
+      <span>登录后即可参与评论</span>
+    </div>
+    {% endif %}
+
+    {% if comments %}
+      {% for c in comments %}
+      <div class="comment-item">
+        <span class="avatar">{{ c.username[0] }}</span>
+        <div class="c-main">
+          <div>
+            <span class="c-name">{{ c.username }}</span>
+            <span class="c-time">{{ c.created_at }}</span>
+            {% if current_user and current_user.role == 'admin' %}
+            <form id="delc-{{ c.id }}" method="post" action="/admin/delete-comment/{{ c.id }}" style="display:inline"></form>
+            <span class="c-del" data-confirm-form="delc-{{ c.id }}" data-confirm-text="删除这条评论？">删除</span>
+            {% endif %}
+          </div>
+          <p class="c-text">{{ c.content }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--ink-soft);font-size:14px;padding:18px 0">还没有评论，来抢沙发吧～</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

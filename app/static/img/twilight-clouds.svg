@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs>
+<linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3b2d6e"/><stop offset="0.5" stop-color="#7a4aa8"/><stop offset="1" stop-color="#d97ab8"/>
+</linearGradient>
+</defs>
+<rect width="900" height="1200" fill="url(#sky5)"/>
+<circle cx="220" cy="900" r="90" fill="#ffe3a8" opacity="0.9"/>
+<circle cx="220" cy="900" r="150" fill="#ffe3a8" opacity="0.25"/>
+<g fill="#ffffff">
+<circle cx="90" cy="180" r="2.5"/><circle cx="240" cy="120" r="2"/><circle cx="420" cy="200" r="3"/>
+<circle cx="560" cy="110" r="2"/><circle cx="720" cy="170" r="2.5"/><circle cx="830" cy="260" r="2"/>
+</g>
+<g fill="#ffffff" opacity="0.5">
+<ellipse cx="260" cy="330" rx="120" ry="38"/><ellipse cx="340" cy="310" rx="80" ry="30"/><ellipse cx="180" cy="350" rx="70" ry="26"/>
+<ellipse cx="680" cy="420" rx="130" ry="40"/><ellipse cx="780" cy="400" rx="80" ry="30"/><ellipse cx="590" cy="440" rx="60" ry="24"/>
+<ellipse cx="420" cy="560" rx="150" ry="46"/><ellipse cx="520" cy="540" rx="90" ry="32"/>
+</g>
+<g fill="#2a1c50" opacity="0.9">
+<path d="M0,1010 Q150,950 300,1000 T600,980 T900,1000 L900,1200 L0,1200 Z"/>
+<path d="M0,1080 Q200,1030 400,1070 T800,1050 T900,1070 L900,1200 L0,1200 Z"/>
+</g>
+</svg>

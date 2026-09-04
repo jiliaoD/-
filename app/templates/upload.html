@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}上传图片{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <h2>上传图片</h2>
+    <p class="sub">把心动的瞬间分享给朋友们～</p>
+
+    {% if error %}
+    <div style="background:#ffe6ec;color:#c22b52;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:18px">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/upload" enctype="multipart/form-data">
+      <div class="upload-steps">
+        <span class="step"><b>①</b> 选择图片</span><i>›</i>
+        <span class="step"><b>②</b> 填写信息</span><i>›</i>
+        <span class="step"><b>③</b> 发布</span>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-icon">🖼️</div>
+        <p>把图片拖到这里，或 <b>点击选择</b></p>
+        <p style="font-size:12px;margin-top:6px">支持 JPG / PNG / WebP / GIF，单张不超过 10MB</p>
+        <input type="file" name="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" style="display:none" required>
+      </div>
+
+      <div class="upload-preview" id="uploadPreview" style="display:none">
+        <img id="previewImg" alt="图片预览">
+        <div class="preview-info">
+          <div class="preview-name" id="previewName"></div>
+          <div class="preview-meta" id="previewMeta"></div>
+          <div class="preview-ok">✅ 图片已就绪，可以发布</div>
+        </div>
+        <button type="button" class="btn ghost" id="btnChange">↺ 更换图片</button>
+      </div>
+
+      <div class="field" style="margin-top:20px">
+        <label>标题</label>
+        <input type="text" name="title" maxlength="60" placeholder="给这张图起个名字吧" required>
+      </div>
+      <div class="field">
+        <label>描述</label>
+        <textarea name="description" maxlength="500" placeholder="讲讲这张图背后的故事、出处或喜欢的理由…"></textarea>
+      </div>
+      <div class="field">
+        <label>分类</label>
+        <select name="category">
+          {% for c in CATEGORIES if c != '全部' %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn" type="submit" id="submitBtn" style="width:100%;justify-content:center">🚀 发布收藏</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

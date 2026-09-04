@@ -1,0 +1,15 @@
+[Unit]
+Description=Picwall 二次元图片收藏站
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/picwall
+ExecStart=/home/ubuntu/picwall/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8900 --workers 2
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

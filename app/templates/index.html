@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}画廊{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<header class="hero">
+  <div class="petals"></div>
+  <div class="hero-inner">
+    <h1>收藏每一个心动瞬间</h1>
+    <p>和朋友们一起，把喜欢的二次元壁纸、插画与收藏都挂在这里。横图竖图方图自动混排，支持评论互动。</p>
+    <div class="hero-actions">
+      <a class="btn" href="/upload">开始上传</a>
+      <a class="btn ghost" href="#gallery">浏览画廊</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">{{ total }}</div><div class="lbl">图片</div></div>
+      <div><div class="num">评论互动</div><div class="lbl">随时分享</div></div>
+      <div><div class="num">瀑布流</div><div class="lbl">自动混排</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="section gallery-section" id="gallery">
+  <div class="gallery-toolbar">
+    <div class="section-head">
+      <h2>画廊<small>自动瀑布流 · 横版/方形/竖版混排</small></h2>
+    </div>
+
+    <div class="gallery-filters">
+      <div class="gallery-filters-label">分类筛选</div>
+      <div class="chips">
+        {% for c in CATEGORIES %}
+        <a class="chip {{ 'active' if active_cat == c else '' }}" href="/?category={{ c|urlencode }}&sort={{ sort }}">{{ c }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 排序切换(服务端) -->
+    <div class="sort-bar">
+      <span class="lbl">排序：</span>
+      <a class="sort-tab {{ 'active' if sort == 'hot' else '' }}" href="/?sort=hot&category={{ active_cat|urlencode }}">🔥 热门</a>
+      <a class="sort-tab {{ 'active' if sort == 'new' else '' }}" href="/?sort=new&category={{ active_cat|urlencode }}">🕐 最新</a>
+      <a class="sort-tab {{ 'active' if sort == 'pick' else '' }}" href="/?sort=pick&category={{ active_cat|urlencode }}">⭐ 精选</a>
+      <a class="sort-tab {{ 'active' if sort == 'rand' else '' }}" href="/?sort=rand&category={{ active_cat|urlencode }}">🎲 逛一逛</a>
+    </div>
+  </div>
+
+  {% if images %}
+  <div class="gallery">
+    {% for img in images %}
+    <a class="card" href="/image/{{ img.id }}">
+      <div class="card-media">
+        <img src="/uploads/{{ img.thumb or img.filename }}" alt="{{ img.title }}" loading="lazy" decoding="async" width="{{ img.width }}" height="{{ img.height }}">
+        <span class="card-veil">🔍 查看大图</span>
+      </div>
+      <div class="card-body">
+        {% if img.is_pinned or img.category != '其他' %}
+        <div class="card-flags">
+          {% if img.is_pinned %}<span class="card-pill pick">⭐ 精选</span>{% endif %}
+          {% if img.category != '其他' %}<span class="card-pill">{{ img.category }}</span>{% endif %}
+        </div>
+        {% endif %}
+        <div class="card-title">{{ img.title }}</div>
+        <div class="card-meta">
+          <span>👤 {{ img.username }}</span>
+          <span>💬 {{ img.comment_count }}</span>
+          <span>♥ {{ img.like_count }}</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if total_pages > 1 %}
+  <div class="pager">
+    {% if page > 1 %}
+    <a class="pager-btn" href="/?sort={{ sort }}&category={{ active_cat|urlencode }}&page={{ page - 1 }}">← 上一页</a>
+    {% endif %}
+    <span class="pager-info">第 <b>{{ page }}</b> / {{ total_pages }} 页</span>
+    {% if page < total_pages %}
+    <a class="pager-btn" href="/?sort={{ sort }}&category={{ active_cat|urlencode }}&page={{ page + 1 }}">下一页 →</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div style="text-align:center;padding:60px 20px;color:var(--ink-soft)">
+    <div style="font-size:52px;margin-bottom:14px">🖼️</div>
+    <p style="font-size:16px;font-weight:700;color:var(--ink)">画廊还空着</p>
+    <p style="font-size:14px;margin:8px 0 22px">上传第一张图片，开始你的收藏吧</p>
+    <a class="btn" href="/upload">＋ 上传第一张</a>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

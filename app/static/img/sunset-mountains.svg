@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs>
+<linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd9a0"/><stop offset="0.45" stop-color="#ff9ecd"/>
+<stop offset="0.7" stop-color="#f76b9a"/><stop offset="1" stop-color="#b84a8f"/>
+</linearGradient>
+</defs>
+<rect width="900" height="1200" fill="url(#sky1)"/>
+<circle cx="450" cy="880" r="150" fill="#fff3d6" opacity="0.95"/>
+<circle cx="450" cy="880" r="210" fill="#fff3d6" opacity="0.25"/>
+<polygon points="0,880 200,760 340,840 520,720 700,830 900,770 900,1200 0,1200" fill="#3a2a55"/>
+<polygon points="0,960 260,830 470,940 680,820 900,920 900,1200 0,1200" fill="#2a1c42"/>
+<g fill="#2a1c42"><circle cx="120" cy="300" r="3"/><circle cx="260" cy="220" r="2.5"/><circle cx="420" cy="340" r="3"/><circle cx="600" cy="250" r="2.5"/><circle cx="780" cy="320" r="3"/></g>
+<g stroke="#5a3a6a" stroke-width="2" fill="none" opacity="0.7">
+<path d="M150,240 Q170,210 195,235 T245,220"/><path d="M640,200 Q660,170 685,195 T735,180"/>
+</g>
+</svg>

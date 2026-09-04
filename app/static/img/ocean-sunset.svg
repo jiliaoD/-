@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs>
+<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#8ed1ff"/><stop offset="0.55" stop-color="#bfe3ff"/><stop offset="0.7" stop-color="#ffd9a0"/>
+</linearGradient>
+<linearGradient id="sea4" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#4a9ad8"/><stop offset="1" stop-color="#1f5f9e"/>
+</linearGradient>
+</defs>
+<rect width="900" height="680" fill="url(#sky4)"/>
+<circle cx="450" cy="520" r="70" fill="#fff2c9" opacity="0.95"/>
+<rect y="680" width="900" height="520" fill="url(#sea4)"/>
+<g stroke="#fff2c9" stroke-width="3" opacity="0.8">
+<line x1="440" y1="690" x2="460" y2="690"/><line x1="440" y1="740" x2="460" y2="740"/>
+<line x1="438" y1="800" x2="462" y2="800"/><line x1="440" y1="870" x2="460" y2="870"/>
+<line x1="442" y1="950" x2="458" y2="950"/>
+</g>
+<g stroke="#7fd0ff" stroke-width="3" fill="none" opacity="0.6">
+<path d="M0,760 Q120,740 240,765 T480,765 T720,765 T900,765"/>
+<path d="M0,880 Q150,860 300,885 T600,885 T900,885"/>
+<path d="M0,1020 Q180,1000 360,1025 T720,1025 T900,1025"/>
+</g>
+<g fill="#ffffff" opacity="0.9">
+<g transform="translate(150,180)"><path d="M0,-14 L5,-2 L18,-2 L8,5 L12,18 L0,10 L-12,18 L-8,5 L-18,-2 L-5,-2 Z" transform="scale(1.2)"/></g>
+<g transform="translate(680,240)"><path d="M0,-10 L4,-1 L13,-1 L6,4 L9,13 L0,7 L-9,13 L-6,4 L-13,-1 L-4,-1 Z" transform="scale(1)"/></g>
+</g>
+</svg>

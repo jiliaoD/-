@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}管理后台{% endblock %}
+
+{% block content %}
+<main class="section admin-page" style="max-width:1080px">
+  <div class="admin-top">
+    <div>
+      <h2 style="font-size:26px;font-weight:900">管理后台</h2>
+      <p style="color:var(--ink-soft);font-size:14px;margin-top:4px">欢迎回来，管理员 {{ current_user.username }} 🌸</p>
+    </div>
+    <a class="btn" href="/upload" style="margin-left:auto">＋ 上传图片</a>
+  </div>
+
+  <!-- 统计 -->
+  <div class="stat-cards">
+    <div class="stat"><div class="ico">🖼️</div><div class="val">{{ img_count }}</div><div class="lbl">图片总数</div></div>
+    <div class="stat"><div class="ico">💬</div><div class="val">{{ comment_count }}</div><div class="lbl">评论总数</div></div>
+    <div class="stat"><div class="ico">👥</div><div class="val">{{ user_count }}</div><div class="lbl">注册用户</div></div>
+    <div class="stat"><div class="ico">💾</div><div class="val">{{ '%.1f'|format(disk_used/1048576) }}MB</div><div class="lbl">占用空间</div></div>
+  </div>
+
+  <!-- 排序设置 -->
+  <div class="panel">
+    <div class="panel-head"><span>排序设置</span><span style="color:var(--ink-soft);font-size:13px">决定全站默认展示顺序</span></div>
+    <div style="padding:20px">
+      <form method="post" action="/admin/settings">
+        <div class="field" style="margin-bottom:14px">
+          <label>全站默认排序</label>
+          <div class="radio-row">
+            <label><input type="radio" name="default_sort" value="hot" {{ 'checked' if default_sort == 'hot' else '' }}> 🔥 热度排序（推荐）— 互动越多越靠前，新图带时间红利</label>
+            <label><input type="radio" name="default_sort" value="new" {{ 'checked' if default_sort == 'new' else '' }}> 🕐 最新发布 — 谁新传谁靠前</label>
+            <label><input type="radio" name="default_sort" value="pick" {{ 'checked' if default_sort == 'pick' else '' }}> ⭐ 精选优先 — 置顶的图永远在最上面</label>
+            <label><input type="radio" name="default_sort" value="rand" {{ 'checked' if default_sort == 'rand' else '' }}> 🎲 随机逛逛 — 每次打开都不一样</label>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:18px">
+          <label>网站背景图</label>
+          <div class="bg-picker">
+            <label class="bg-choice empty {{ 'active' if not background_image_url else '' }}">
+              <input type="radio" name="background_image_choice" value="" {{ 'checked' if not background_image_url else '' }}>
+              <span class="bg-choice-box">
+                <span class="bg-choice-placeholder">恢复默认背景</span>
+                <span class="bg-choice-meta">不使用背景图</span>
+              </span>
+            </label>
+
+            {% for img in background_images %}
+            {% set bg_src = '/uploads/' ~ img.filename %}
+            {% set preview_src = '/uploads/' ~ (img.medium or img.thumb or img.filename) %}
+            <label class="bg-choice {{ 'active' if background_image_url == bg_src else '' }}">
+              <input type="radio" name="background_image_choice" value="{{ bg_src }}" {{ 'checked' if background_image_url == bg_src else '' }}>
+              <span class="bg-choice-box">
+                <img src="{{ preview_src }}" alt="{{ img.title }}">
+                <span class="bg-choice-meta">{{ img.title }} · {{ img.username }}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.7">
+            仅管理员可设置。这里展示的是缩略预览，实际生效时会使用原图；删除该图片时会自动清空背景。
+          </div>
+          {% if background_image_url %}
+          <div style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff8fc">
+            <div style="font-size:12px;color:var(--ink-soft);margin-bottom:8px;font-weight:700">当前背景预览</div>
+            <img src="{{ background_image_url }}" alt="当前背景图预览" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:block">
+          </div>
+          {% endif %}
+        </div>
+        <button class="btn" type="submit">保存展示设置</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 图片管理 -->
+  <div class="panel">
+    <div class="panel-head"><span>图片管理</span><span style="color:var(--ink-soft);font-size:13px">最新 30 张</span></div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>标题</th><th>作者</th><th>分类</th><th>评论</th><th>收藏</th><th>精选</th><th>操作</th></tr></thead>
+      <tbody>
+        {% for img in images %}
+        {% set bg_src = '/uploads/' ~ img.filename %}
+        <tr>
+          <td><img class="tbl-thumb" src="/uploads/{{ img.thumb or img.filename }}" alt=""></td>
+          <td>
+            {{ img.title }}
+            {% if background_image_url == bg_src %}
+            <div style="margin-top:6px"><span class="pill purple">当前背景</span></div>
+            {% endif %}
+          </td>
+          <td>{{ img.username }}</td>
+          <td><span class="pill pink">{{ img.category }}</span></td>
+          <td>{{ img.comment_count }}</td>
+          <td>{{ img.like_count }}</td>
+          <td>
+            <form method="post" action="/admin/pin/{{ img.id }}" style="display:inline">
+              <button class="mini-btn view {{ 'on' if img.is_pinned else '' }}" type="submit">{{ '已置顶' if img.is_pinned else '置顶' }}</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/admin/background/{{ img.id }}" style="display:inline">
+              <button class="mini-btn view {{ 'on' if background_image_url == bg_src else '' }}" type="submit">
+                {{ '当前背景' if background_image_url == bg_src else '设为背景' }}
+              </button>
+            </form>
+            <a class="mini-btn view" href="/image/{{ img.id }}">查看</a>
+            <form id="del-{{ img.id }}" method="post" action="/admin/delete-image/{{ img.id }}" style="display:inline"></form>
+            <button class="mini-btn del" type="button" data-confirm-form="del-{{ img.id }}" data-confirm-text="删除「{{ img.title }}」及其全部评论？">删除</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" style="text-align:center;color:var(--ink-soft);padding:28px">暂无图片</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 评论管理 -->
+  <div class="panel">
+    <div class="panel-head"><span>评论管理</span><span style="color:var(--ink-soft);font-size:13px">最新 30 条</span></div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>图片</th><th>评论内容</th><th>用户</th><th>时间</th><th>操作</th></tr></thead>
+      <tbody>
+        {% for c in comments %}
+        <tr>
+          <td>{{ c.image_title }}</td>
+          <td>{{ c.content }}</td>
+          <td>{{ c.username }}</td>
+          <td>{{ c.created_at }}</td>
+          <td>
+            <form id="delc-{{ c.id }}" method="post" action="/admin/delete-comment/{{ c.id }}" style="display:inline"></form>
+            <button class="mini-btn del" type="button" data-confirm-form="delc-{{ c.id }}" data-confirm-text="删除这条评论？">删除</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align:center;color:var(--ink-soft);padding:28px">暂无评论</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 用户管理 -->
+  <div class="panel">
+    <div class="panel-head"><span>用户管理</span></div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>用户</th><th>角色</th><th>上传数</th><th>评论数</th><th>注册时间</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td><span class="pill {{ 'purple' if u.role == 'admin' else 'pink' }}">{{ '管理员' if u.role == 'admin' else '成员' }}</span></td>
+          <td>{{ u.upload_count }}</td>
+          <td>{{ u.comment_count }}</td>
+          <td>{{ u.created_at }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align:center;color:var(--ink-soft);padding:28px">暂无用户</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</main>
+{% endblock %}
